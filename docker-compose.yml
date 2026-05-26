@@ -7,6 +7,16 @@ services:
     networks:
       - lab-net
 
+  client:
+    build: ./client
+    container_name: heartbleed-client
+    networks:
+      - lab-net
+    depends_on:
+      - vulnerable-server
+    stdin_open: true
+    tty: true
+
 networks:
   lab-net:
     internal: true
